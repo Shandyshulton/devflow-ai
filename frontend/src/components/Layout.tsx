@@ -387,7 +387,7 @@ export function Layout({
   );
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden flex flex-col lg:flex-row bg-df-bg text-df-text">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col lg:flex-row bg-df-bg text-df-text">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-df-surface border-r border-df-border sticky top-0 h-screen">
         {SidebarContent}

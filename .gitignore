@@ -6,12 +6,17 @@
 **/.env.*
 !**/.env.example
 
-# Databases
+# Databases & SQL dumps
 *.sqlite
 *.sqlite3
 *.db
 *.db-shm
 *.db-wal
+*.sql
+dump-*.sql
+
+# Deployment notes
+deploy.txt
 
 # Dependencies & Build artifacts
 node_modules/
