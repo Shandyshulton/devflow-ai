@@ -1,0 +1,30 @@
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# Dependencies & Build artifacts
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+backend/server
+backend/tmp/
+*.exe
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

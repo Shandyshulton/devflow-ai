@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: devflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-devflow}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-devflow_secret}
+      POSTGRES_DB: ${DB_NAME:-devflow_ai}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - devflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-devflow} -d ${DB_NAME:-devflow_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  devflow_pgdata:

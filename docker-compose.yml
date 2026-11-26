@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: devflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-devflow}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-devflow_secret}
+      POSTGRES_DB: ${DB_NAME:-devflow_ai}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - devflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-devflow} -d ${DB_NAME:-devflow_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - devflow-network
+
+  backend:
+    image: ${DOCKERHUB_USER:-devflow}/devflow-backend:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: devflow-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      PORT: 8080
+      GIN_MODE: release
+      DB_DRIVER: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-devflow}
+      DB_PASSWORD: ${DB_PASSWORD:-devflow_secret}
+      DB_NAME: ${DB_NAME:-devflow_ai}
+      DB_SSLMODE: disable
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-jwt-secret}
+      JWT_EXPIRY_HOURS: ${JWT_EXPIRY_HOURS:-72}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:5173,http://127.0.0.1:5173}
+      RATE_LIMIT_RPS: ${RATE_LIMIT_RPS:-20}
+      RATE_LIMIT_BURST: ${RATE_LIMIT_BURST:-40}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-qwen3.5:4b}
+      AI_BASE_URL: ${AI_BASE_URL:-http://host.docker.internal:11434/v1}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-DevFlow AI <noreply@devflow.ai>}
+    ports:
+      - "8080:8080"
+    networks:
+      - devflow-network
+
+  frontend:
+    image: ${DOCKERHUB_USER:-devflow}/devflow-frontend:latest
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api/v1
+    container_name: devflow-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - devflow-network
+
+volumes:
+  devflow_pgdata:
+
+networks:
+  devflow-network:
+    driver: bridge

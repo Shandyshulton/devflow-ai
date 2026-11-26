@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --df-bg: #f4f6fb;
+  --df-surface: #ffffff;
+  --df-raised: #f0f2f8;
+  --df-hover: #e8ecf5;
+  --df-border: #d0d5e8;
+  --df-border-subtle: #e4e8f4;
+  --df-text: #1a1d2e;
+  --df-text-secondary: #4a5070;
+  --df-text-muted: #8890b0;
+  --df-accent: #4f6fe8;
+  --df-accent-hover: #3d5ed6;
+  --df-success: #1f8c55;
+  --df-warning: #c07a10;
+  --df-danger: #c0334f;
+  --df-info: #1a8aa8;
+}
+
+html.dark {
+  --df-bg: #0d0f18;
+  --df-surface: #14172a;
+  --df-raised: #1c2035;
+  --df-hover: #242944;
+  --df-border: #323756;
+  --df-border-subtle: #232842;
+  --df-text: #f1f5f9;
+  --df-text-secondary: #b4bdd8;
+  --df-text-muted: #8c96b8;
+  --df-accent: #7c9aff;
+  --df-accent-hover: #6487f8;
+  --df-success: #45c486;
+  --df-warning: #f0b03b;
+  --df-danger: #f06a85;
+  --df-info: #56c8ea;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--df-bg);
+    color: var(--df-text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--df-text-muted);
+    opacity: 1;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .print-hidden {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

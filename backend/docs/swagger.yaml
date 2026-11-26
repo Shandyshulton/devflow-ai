@@ -1,0 +1,1477 @@
+basePath: /api/v1
+definitions:
+  middleware.APIResponse:
+    properties:
+      data: {}
+      error:
+        type: string
+      message:
+        type: string
+      meta: {}
+      success:
+        type: boolean
+    type: object
+  models.AIBreakdownRequest:
+    properties:
+      requirement:
+        type: string
+    type: object
+  models.AIChatRequest:
+    properties:
+      context:
+        type: string
+      include_project_context:
+        type: boolean
+      message:
+        type: string
+      project_id:
+        type: integer
+    type: object
+  models.AIChatResponse:
+    properties:
+      is_simulated:
+        type: boolean
+      model:
+        type: string
+      reply:
+        type: string
+    type: object
+  models.ApplyTemplateRequest:
+    properties:
+      template_id:
+        type: string
+    type: object
+  models.ApplyTemplateResponse:
+    properties:
+      columns:
+        items:
+          $ref: '#/definitions/models.BoardColumn'
+        type: array
+      tasks:
+        items:
+          $ref: '#/definitions/models.Task'
+        type: array
+      template_id:
+        type: string
+    type: object
+  models.AuthResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+    type: object
+  models.BoardColumn:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      is_done:
+        type: boolean
+      name:
+        type: string
+      position:
+        type: integer
+      project_id:
+        type: integer
+      slug:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.Bug:
+    properties:
+      actual_result:
+        type: string
+      assignee:
+        $ref: '#/definitions/models.User'
+      assignee_id:
+        type: integer
+      bug_code:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      expected_result:
+        type: string
+      id:
+        type: integer
+      priority:
+        type: string
+      project:
+        $ref: '#/definitions/models.Project'
+      project_id:
+        type: integer
+      related_feature:
+        type: string
+      severity:
+        type: string
+      status:
+        type: string
+      steps_to_reproduce:
+        type: string
+      task:
+        $ref: '#/definitions/models.Task'
+      task_id:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.BugAnalysisResponse:
+    properties:
+      bug_code:
+        type: string
+      bug_id:
+        type: integer
+      is_simulated:
+        type: boolean
+      model:
+        type: string
+      priority_reason:
+        type: string
+      recommended_priority:
+        type: string
+      recommended_severity:
+        type: string
+      root_cause:
+        type: string
+      severity_reason:
+        type: string
+      suggested_steps:
+        items:
+          type: string
+        type: array
+    type: object
+  models.BulkCreateTaskRequest:
+    properties:
+      project_id:
+        type: integer
+      tasks:
+        items:
+          $ref: '#/definitions/models.CreateTaskRequest'
+        type: array
+    type: object
+  models.ChatMessage:
+    properties:
+      content:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      is_simulated:
+        type: boolean
+      model:
+        type: string
+      project_id:
+        type: integer
+      role:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  models.ConvertBugToTaskRequest:
+    properties:
+      assignee_id:
+        type: integer
+      priority:
+        type: string
+      status:
+        type: string
+    type: object
+  models.ConvertBugToTaskResponse:
+    properties:
+      bug:
+        $ref: '#/definitions/models.Bug'
+      task:
+        $ref: '#/definitions/models.Task'
+    type: object
+  models.CreateBugRequest:
+    properties:
+      actual_result:
+        type: string
+      assignee_id:
+        type: integer
+      description:
+        type: string
+      expected_result:
+        type: string
+      priority:
+        type: string
+      project_id:
+        type: integer
+      related_feature:
+        type: string
+      severity:
+        type: string
+      status:
+        type: string
+      steps_to_reproduce:
+        type: string
+      task_id:
+        type: integer
+      title:
+        type: string
+    type: object
+  models.CreateColumnRequest:
+    properties:
+      is_done:
+        type: boolean
+      name:
+        type: string
+      position:
+        type: integer
+    type: object
+  models.CreateProjectRequest:
+    properties:
+      description:
+        type: string
+      key:
+        type: string
+      name:
+        type: string
+    type: object
+  models.CreateTaskRequest:
+    properties:
+      assignee_id:
+        type: integer
+      description:
+        type: string
+      priority:
+        type: string
+      project_id:
+        type: integer
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  models.DashboardSummary:
+    properties:
+      completed_tasks:
+        type: integer
+      completion_percentage:
+        type: integer
+      in_progress_tasks:
+        type: integer
+      open_bugs:
+        type: integer
+      recent_tasks:
+        items:
+          $ref: '#/definitions/models.Task'
+        type: array
+      total_tasks:
+        type: integer
+    type: object
+  models.KanbanTemplate:
+    properties:
+      columns:
+        items:
+          $ref: '#/definitions/models.TemplateColumnDef'
+        type: array
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      tasks:
+        items:
+          $ref: '#/definitions/models.TemplateTaskDef'
+        type: array
+    type: object
+  models.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  models.Project:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      key:
+        type: string
+      name:
+        type: string
+      owner:
+        $ref: '#/definitions/models.User'
+      owner_id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  models.RegisterRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+    type: object
+  models.SuggestedTask:
+    properties:
+      description:
+        type: string
+      priority:
+        type: string
+      title:
+        type: string
+    type: object
+  models.Task:
+    properties:
+      assignee:
+        $ref: '#/definitions/models.User'
+      assignee_id:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      priority:
+        type: string
+      project:
+        $ref: '#/definitions/models.Project'
+      project_id:
+        type: integer
+      status:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.TemplateColumnDef:
+    properties:
+      is_done:
+        type: boolean
+      name:
+        type: string
+      position:
+        type: integer
+      slug:
+        type: string
+    type: object
+  models.TemplateTaskDef:
+    properties:
+      description:
+        type: string
+      priority:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  models.UpdateBugRequest:
+    properties:
+      actual_result:
+        type: string
+      assignee_id:
+        type: integer
+      description:
+        type: string
+      expected_result:
+        type: string
+      priority:
+        type: string
+      related_feature:
+        type: string
+      severity:
+        type: string
+      status:
+        type: string
+      steps_to_reproduce:
+        type: string
+      task_id:
+        type: integer
+      title:
+        type: string
+    type: object
+  models.UpdateColumnRequest:
+    properties:
+      is_done:
+        type: boolean
+      name:
+        type: string
+      position:
+        type: integer
+    type: object
+  models.UpdateTaskRequest:
+    properties:
+      assignee_id:
+        type: integer
+      description:
+        type: string
+      priority:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  models.User:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Intelligent Multi-Project Developer Workspace API with JWT Auth, Task/Bug
+    Management, and Project-Aware AI Assistant.
+  title: DevFlow AI REST API
+  version: "1.0"
+paths:
+  /ai/breakdown:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Requirement payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.AIBreakdownRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SuggestedTask'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Break down requirement into structured tasks
+      tags:
+      - AI Assistant
+  /ai/chat:
+    post:
+      consumes:
+      - application/json
+      description: Persists user/assistant turns and optionally injects live project
+        tasks & bugs
+      parameters:
+      - description: Chat request payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.AIChatRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AIChatResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Send a message to DevFlow AI Assistant
+      tags:
+      - AI Assistant
+  /ai/chat/history:
+    delete:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Clear persisted AI chat history for a project
+      tags:
+      - AI Assistant
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ChatMessage'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get persisted AI chat history
+      tags:
+      - AI Assistant
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates credentials and returns a JWT Bearer token + user
+        profile
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      summary: Sign in to DevFlow AI
+      tags:
+      - Auth
+  /auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.User'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get current authenticated user profile
+      tags:
+      - Auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user account and returns a signed JWT token
+      parameters:
+      - description: Registration payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      summary: Register a new developer account
+      tags:
+      - Auth
+  /bugs:
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Search by Title or BugCode
+        in: query
+        name: search
+        type: string
+      - description: Status (Open, In Progress, Resolved)
+        in: query
+        name: status
+        type: string
+      - description: Severity (Critical, High, Medium, Low)
+        in: query
+        name: severity
+        type: string
+      - description: Priority (High, Medium, Low)
+        in: query
+        name: priority
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.Bug'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List and filter bug reports
+      tags:
+      - Bugs
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Bug report payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateBugRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Bug'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Report a new bug
+      tags:
+      - Bugs
+  /bugs/{id}:
+    delete:
+      parameters:
+      - description: Bug ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a bug report
+      tags:
+      - Bugs
+    get:
+      parameters:
+      - description: Bug ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Bug'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get bug by ID
+      tags:
+      - Bugs
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Bug ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Bug fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateBugRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Bug'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update bug report (full PUT or partial PATCH)
+      tags:
+      - Bugs
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Bug ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Bug fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateBugRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Bug'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update bug report (full PUT or partial PATCH)
+      tags:
+      - Bugs
+  /bugs/{id}/analyze:
+    post:
+      description: Analyzes a single bug using Ollama/LLM and returns recommended
+        severity, root cause, and fix steps
+      parameters:
+      - description: Bug ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.BugAnalysisResponse'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: AI Bug Triage & Root Cause Analyzer
+      tags:
+      - Bugs
+  /bugs/{id}/convert-to-task:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new Task in the bug's project and links Bug.TaskID to
+        the created Task
+      parameters:
+      - description: Bug ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Optional task overrides
+        in: body
+        name: request
+        schema:
+          $ref: '#/definitions/models.ConvertBugToTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ConvertBugToTaskResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Convert a Bug into a Kanban Task
+      tags:
+      - Bugs
+  /dashboard/summary:
+    get:
+      description: Returns task counts, open bugs, completion percentage, and 5 recent
+        tasks
+      parameters:
+      - description: Filter metrics by project ID
+        in: query
+        name: project_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.DashboardSummary'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get project dashboard summary
+      tags:
+      - Dashboard
+  /projects:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.Project'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List workspace projects
+      tags:
+      - Projects
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Project'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create a new project
+      tags:
+      - Projects
+  /projects/{id}/apply-template:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Template ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ApplyTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ApplyTemplateResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Apply a Kanban template to a project
+      tags:
+      - Kanban & Templates
+  /projects/{id}/columns:
+    get:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.BoardColumn'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List Kanban columns for a project
+      tags:
+      - Kanban & Templates
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Column payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateColumnRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.BoardColumn'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Add a custom Kanban column to a project
+      tags:
+      - Kanban & Templates
+  /projects/{id}/columns/{colId}:
+    delete:
+      description: Deletes the column and moves any tasks inside it to the first remaining
+        column
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Column ID
+        in: path
+        name: colId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a custom Kanban column
+      tags:
+      - Kanban & Templates
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Column ID
+        in: path
+        name: colId
+        required: true
+        type: integer
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateColumnRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.BoardColumn'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update a custom Kanban column
+      tags:
+      - Kanban & Templates
+  /tasks:
+    get:
+      parameters:
+      - description: Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Status filter (To Do, In Progress, Done)
+        in: query
+        name: status
+        type: string
+      - description: Priority filter (High, Medium, Low)
+        in: query
+        name: priority
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.Task'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List tasks
+      tags:
+      - Tasks
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Task payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Task'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Create a new task
+      tags:
+      - Tasks
+  /tasks/{id}:
+    delete:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete a task
+      tags:
+      - Tasks
+    get:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Task'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Get task by ID
+      tags:
+      - Tasks
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.Task'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Update task (partial / inline)
+      tags:
+      - Tasks
+  /tasks/bulk:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Default Project ID
+        in: query
+        name: project_id
+        type: integer
+      - description: Bulk tasks payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BulkCreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.Task'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: Bulk create tasks (e.g. from AI Breakdown)
+      tags:
+      - Tasks
+  /templates/kanban:
+    get:
+      description: Returns preset Kanban workflow templates with columns and starter
+        tasks
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.KanbanTemplate'
+                  type: array
+              type: object
+      security:
+      - BearerAuth: []
+      summary: List Kanban board templates
+      tags:
+      - Kanban & Templates
+  /users:
+    get:
+      description: Returns all developer accounts for assignee selection
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/middleware.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.User'
+                  type: array
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/middleware.APIResponse'
+      security:
+      - BearerAuth: []
+      summary: List registered users
+      tags:
+      - Auth
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and your JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
